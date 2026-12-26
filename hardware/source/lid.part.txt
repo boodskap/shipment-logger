@@ -1,0 +1,52 @@
+partdown 3
+part "Lid" {
+  use tub = part("tub.part")
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 6, infill: 50)
+  or made by print(walls: 6, infill: 50), material "ASA"
+  let low = tub.rim
+  param thick = 4.4 mm in 2.4..5 mm "Thickness"
+
+  // Flat plate, printed with its top on the bed
+  sketch plan on xy(low) { outline = rect(tub.length, tub.width, center: [tub.mid_x, 0], corner: 5 mm) }
+  plate = extrude(plan, thick)
+  // Lip that drops inside the tub on three sides. The fourth is left open for the USB socket
+  let lip_mid = (tub.left_x + 2 mm + tub.in_x) / 2
+  let lip_long = tub.in_x - tub.left_x - 2.5 mm
+  sketch lip_plan on plate.bottom {
+    outer = rect(lip_long, tub.width - 4.5 mm, center: [lip_mid, 0], corner: 2.75 mm)
+    inner = rect(lip_long - 2.4 mm, tub.width - 6.9 mm, center: [lip_mid, 0], corner: 1.55 mm)
+    open_end = rect(4 mm, 33 mm, center: [tub.in_x, 0])
+    ring = outer - inner - open_end
+  }
+  lip = extrude(lip_plan, 2 mm)
+  // Blocks that the side screws bite into
+  let block_y = tub.in_y - 0.25 mm - 3 mm
+  let left = tub.screw_left
+  sketch block_plan on plate.bottom { blocks = repeat(rect(10.4 mm, 6 mm), at: [[left, block_y], [26.5 mm, block_y], [26.5 mm, -block_y], [left, -block_y]]) }
+  blocks = extrude(block_plan, 6 mm)
+  // Wider root, because the layers would split there when somebody pulls at the lid
+  sketch root_plan on plate.bottom {
+    left_roots = repeat(rect(10.4 mm, 8 mm), at: [[left, block_y - 1 mm], [left, 1 mm - block_y]])
+    right_roots = repeat(rect(15 mm, 8 mm), at: [[26.5 mm, block_y - 1.75 mm], [26.5 mm, 1.75 mm - block_y]])
+  }
+  roots = extrude(root_plan, 2.4 mm)
+  // Two feet that hold the battery down, over soft foam. The antenna lies between them
+  // why: at 200 g the cell pulls with about 50 N, more than sticky foam alone may hold
+  let foot_h = tub.rim - tub.floor_t - 12.4 mm
+  sketch feet_plan on plate.bottom { feet = repeat(rect(26 mm, 4 mm, corner: 1 mm), at: [[-25.2 mm, 11.5 mm], [-25.2 mm, -11.5 mm]]) }
+  feet = extrude(feet_plan, foot_h)
+  feet_root = fillet(edges(plate.bottom, feet, concave), 1.5 mm)
+  frame f1 = place(origin: [left, -tub.in_y, tub.screw_z], z: [0, -1, 0])
+  frame f2 = place(origin: [26.5 mm, -tub.in_y, tub.screw_z], z: [0, -1, 0])
+  frame b1 = place(origin: [left, tub.in_y, tub.screw_z], z: [0, 1, 0])
+  frame b2 = place(origin: [26.5 mm, tub.in_y, tub.screw_z], z: [0, 1, 0])
+  pilot_f1 = hole(f1, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  pilot_f2 = hole(f2, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  pilot_b1 = hole(b1, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  pilot_b2 = hole(b2, at: [0, 0], d: 2.1 mm, depth: 7 mm)
+  soft_rim = chamfer(edges(plate.top, plate.sides), 0.8 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

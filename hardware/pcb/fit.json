@@ -1,0 +1,14 @@
+{
+ "case": "../shipment_logger.step",
+ "z": 6.3,
+ "ignore": [
+  "Circuit board",
+  "Battery socket",
+  "Sensor socket",
+  "Shock sensor",
+  "XIAO nRF52840",
+  "USB socket and shield",
+  "LoRa board",
+  "Radio module and button"
+ ]
+}

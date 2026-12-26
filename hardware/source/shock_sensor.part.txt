@@ -1,0 +1,10 @@
+partdown 3
+part "Shock sensor" {
+  bought
+  designation "Analog Devices ADXL375, on the circuit board"
+  mass 0.1 g
+  color "#3a3d42"
+  sketch plan on xy(1.6 mm) { chip = rect(3 mm, 5 mm, center: [2.3 mm, -8.65 mm]) }
+  chip = extrude(plan, 1 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

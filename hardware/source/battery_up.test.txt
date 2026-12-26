@@ -1,0 +1,68 @@
+{
+ "title": "Battery pushes the lid",
+ "format": "5.159",
+ "target": 2,
+ "body": "lid",
+ "inputs": [
+  "tub.length",
+  "tub.width",
+  "lid.thick"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=dqlvsz02166136261;axis=z;parts=0bapn,3,0 3x2p7,1,1 4q21q,1,0 6hgjk,1,0 6rznd,1,0 b4cdd,1,0 fkxdr,1,0 oxcqk,4,4 popsp,1,0 qecxl,1,1 se3lf,1,0 stak5,1,0 uowrw,1,1 zco49,1,1;3x2p7:contact=-62.8,37.7,-62.8,37.7 -21,21,-21,21 16.2,33.2,16.2,28.8;oxcqk:contact=-62.8,37.7,-56.6,-56.6,24.2,24.2,-52,-52,28.8,28.8 -21,21,-21,-21,13.5,13.5,-13.5,-13.5,21,21 16.2,33.2,23.5,23.5,23.5,23.5,28.1,28.1,28.1,28.1;qecxl:contact=-62.8,37.7,11.9,33.5 -21,21,-18.2,-0.4 16.2,33.2,16.2,20.1;uowrw:contact=-62.8,37.7,12.1,33.5 -21,21,-14.8,-3.8 16.2,33.2,16.2,18.9;zco49:contact=-62.8,37.7,35.1,37.7 -21,21,-5.7,20.8 16.2,33.2,16.2,18.6;3x2p7:material=PETG;oxcqk:material=304 stainless;tub.length @ tub.length:mm1:100.5 @ tub.length=100.5;tub.width @ tub.width:mm1:42 @ tub.width=42;lid.thick @ lid.thick:mm1:4.4 @ lid.thick=4.4;3x2p7:layout=5400,0,-12.6,0,14.4,100.5,42,17;#=1hqwc2e",
+  "touches": "0=1;0:3x2p7=1;0:oxcqk=0.97;1=1;1:3x2p7=1;1:oxcqk=0.97;2=1;2:3x2p7=1;2:oxcqk=0.97;3=1;3:3x2p7=1;3:oxcqk=0.97;4=1;4:3x2p7=1;5=1;5:3x2p7=1",
+  "strength": "formed=",
+  "answer": "source=dqlvsz02166136261;axis=z;solid=514170509;strength=777802950;up=[0,0,1];asked=3437548386;seconds=25"
+ },
+ "partBox": [
+  [-62.8,-21,16.2],
+  [37.7,21,33.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "60 °C",
+ "clamps": [
+  {
+   "name": "Front left",
+   "faces": [
+    "pilot_f1 hole [0,1,0] from [-55.35,-18.75,24.75] to [-53.25,-12,26.85] 0t7z-lpm3-289-@70yj"
+   ]
+  },
+  {
+   "name": "Front right",
+   "faces": [
+    "pilot_f2 hole [0,1,0] from [25.45,-18.75,24.75] to [27.55,-12,26.85] 0t7z-lpm3-289-@ep3y"
+   ]
+  },
+  {
+   "name": "Back left",
+   "faces": [
+    "pilot_b1 hole [0,1,0] from [-55.35,12,24.75] to [-53.25,18.75,26.85] 0t7z-lpm3-289-@rt9b"
+   ]
+  },
+  {
+   "name": "Back right",
+   "faces": [
+    "pilot_b2 hole [0,1,0] from [25.45,12,24.75] to [27.55,18.75,26.85] 0t7z-lpm3-289-@i2aa"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Front foot",
+   "faces": [
+    "feet flat [0,0,-1] from [-38.2,-13.5,16.2] to [-12.2,-9.5,16.2] 0t7z-m3x4-99-t6sl-@vnye"
+   ],
+   "force": [0,0,"14 N"]
+  },
+  {
+   "name": "Back foot",
+   "faces": [
+    "feet flat [0,0,-1] from [-38.2,9.5,16.2] to [-12.2,13.5,16.2] 0t7z-o4ff-99-q5gq-@vnye"
+   ],
+   "force": [0,0,"14 N"]
+  }
+ ]
+}

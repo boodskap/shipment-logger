@@ -1,0 +1,270 @@
+{
+ "model": "model.json",
+ "out": ".",
+ "hide": [],
+ "looks": {
+  "lid": "blue",
+  "usb_plug": "blue",
+  "battery": "lipo",
+  "*side_screws*": "steel",
+  "board_screws*": "steel",
+  "circuit_board": "pcb",
+  "shock_sensor": "chip",
+  "temperature_sensor": "#6a3d9a",
+  "xiao": "black",
+  "lora_board": "black",
+  "xiao_metal": "steel",
+  "lora_metal": "steel",
+  "battery_socket": "cream",
+  "sensor_socket": "cream",
+  "tub": "white"
+ },
+ "cutaway": {
+  "hide": [
+   "*side_screws*"
+  ],
+  "cut": [
+   "tub",
+   "lid",
+   "usb_plug"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -10,
+   "remove": "-"
+  },
+  "view": [
+   0.2,
+   -1,
+   0.42
+  ],
+  "scene": [
+   {
+    "name": "crate",
+    "box": [
+     164,
+     30,
+     8
+    ],
+    "at": [
+     -12,
+     0,
+     -4
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "plank_2",
+    "box": [
+     164,
+     30,
+     8
+    ],
+    "at": [
+     -12,
+     32,
+     -4
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "plank_3",
+    "box": [
+     164,
+     30,
+     8
+    ],
+    "at": [
+     -12,
+     -32,
+     -4
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "side_1",
+    "box": [
+     156,
+     4,
+     22
+    ],
+    "at": [
+     -12,
+     -41,
+     -20
+    ],
+    "look": "#c99a62"
+   },
+   {
+    "name": "side_2",
+    "box": [
+     156,
+     4,
+     22
+    ],
+    "at": [
+     -12,
+     41,
+     -20
+    ],
+    "look": "#c99a62"
+   },
+   {
+    "name": "end_1",
+    "box": [
+     4,
+     78,
+     22
+    ],
+    "at": [
+     -88.0,
+     0,
+     -20
+    ],
+    "look": "#c99a62"
+   },
+   {
+    "name": "end_2",
+    "box": [
+     4,
+     78,
+     22
+    ],
+    "at": [
+     64.0,
+     0,
+     -20
+    ],
+    "look": "#c99a62"
+   }
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "the antenna sticks under it"
+   ],
+   "battery": [
+    "LiPo battery",
+    "charges by USB-C"
+   ],
+   "tub": [
+    "Printed case",
+    "screwed or strapped on"
+   ],
+   "temperature_sensor": [
+    "Temperature sensor",
+    "in its own vented end"
+   ],
+   "usb_plug": [
+    "Rubber plug",
+    "covers the USB-C socket"
+   ],
+   "crate": [
+    "Crate",
+    "the logger feels its shocks"
+   ],
+   "shock_sensor": [
+    "Shock sensor",
+    "up to 200 g"
+   ],
+   "lora_board": [
+    "LoRa radio",
+    "sends the stored readings"
+   ],
+   "circuit_board": [
+    "Circuit board",
+    "stores every reading"
+   ]
+  }
+ },
+ "exploded": {
+  "hide": [],
+  "rows": [
+   [
+    "lid"
+   ],
+   [
+    "side_screws*",
+    "back_side_screws*"
+   ],
+   [
+    "board_screws*"
+   ],
+   [
+    "temperature_sensor",
+    "battery",
+    "circuit_board",
+    "shock_sensor",
+    "xiao",
+    "xiao_metal",
+    "lora_board",
+    "lora_metal",
+    "battery_socket",
+    "sensor_socket"
+   ],
+   [
+    "tub",
+    "usb_plug"
+   ]
+  ],
+  "shift": {
+   "usb_plug": [
+    16,
+    0,
+    0
+   ]
+  },
+  "view": [
+   0.45,
+   -1,
+   0.6
+  ],
+  "labels": {
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "side_screws": [
+    "Four lid screws",
+    "M2.5 × 8 mm"
+   ],
+   "battery": [
+    "LiPo battery",
+    "1200 mAh, protected"
+   ],
+   "tub": [
+    "Tub",
+    "printed",
+    "l"
+   ],
+   "usb_plug": [
+    "Rubber plug",
+    "printed in TPU"
+   ],
+   "circuit_board": [
+    "Circuit board",
+    "from the KiCad files"
+   ],
+   "xiao": [
+    "XIAO nRF52840",
+    "the processor"
+   ],
+   "lora_board": [
+    "Wio-SX1262",
+    "LoRa radio, 865 MHz"
+   ],
+   "board_screws": [
+    "Three board screws",
+    "M2 × 5 mm"
+   ],
+   "temperature_sensor": [
+    "Temperature sensor",
+    "SHT31 board"
+   ],
+   "shock_sensor": [
+    "Shock sensor",
+    "ADXL375 chip"
+   ]
+  }
+ }
+}

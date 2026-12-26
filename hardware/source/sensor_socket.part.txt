@@ -1,0 +1,11 @@
+partdown 3
+part "Sensor socket" {
+  bought
+  designation "JST XH socket, 4 pins, B4B-XH-A"
+  mass 0.6 g
+  color "#efeade"
+  // rough: simplified from the KiCad board in hardware/pcb. x and y are the case's own
+  sketch plan on xy(1.6 mm) { housing = rect(5.9 mm, 12.5 mm, center: [8.4 mm, -4.85 mm]) }
+  housing = extrude(plan, 7 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

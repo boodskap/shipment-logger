@@ -1,0 +1,110 @@
+partdown 3
+part "Tub" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 6, infill: 100)
+  or made by print(walls: 6, infill: 100), material "ASA"
+
+  param length = 100.5 mm in 100.5..130 mm "Body length"
+  param width = 42 mm in 42..70 mm "Body width"
+  param room = 25 mm in 25..40 mm "Height inside"
+  param floor_t = 3.8 mm in 3..5 mm "Floor thickness"
+  param ear = 14 mm in 12..20 mm "Length of each fixing ear"
+  param ear_t = 6.2 mm in 4..7 mm "Thickness of the ears"
+  let wall = 2 mm
+  // The circuit board sits at the right end, which stays where it is when the length changes
+  let end_wall = 3.2 mm
+  let right_x = 37.7 mm
+  let left_x = right_x - length
+  let mid_x = (left_x + right_x) / 2
+  let rim = floor_t + room
+  let in_x = right_x - end_wall
+  let in_y = width / 2 - wall
+  let screw_z = rim - 3 mm
+  // Left lid screws, in the middle of the sensor's room
+  let screw_left = left_x + 8.5 mm
+
+  sketch skin_plan on xy { outline = rect(length, width, center: [mid_x, 0], corner: 5 mm) }
+  skin = extrude(skin_plan, rim)
+  // An ear at each end, for a screw, or for a strap through its two slots
+  // why: a loose logger measures its own rattling, so the ears have to hold it tight on the goods
+  let ear_mid = length / 2 + ear / 2
+  sketch ears_plan on xy {
+    plate = rect(length + 2 * ear, width, center: [mid_x, 0], corner: 6 mm)
+    inner = rect(length - 12 mm, width - 2 * wall, center: [mid_x, 0])
+    ears = plate - inner
+  }
+  ears = extrude(ears_plan, ear_t)
+  // The end wall with the USB opening is thicker, because a knock pulls at the opening's corners
+  // Room for the electronics and the sensor
+  sketch room_plan on skin.top { outline = rect(length - wall - end_wall, width - 2 * wall, center: [mid_x + (wall - end_wall) / 2, 0], corner: 2 mm) }
+  room_cut = cut(room_plan, depth: room)
+  // Rounded root of the ears, where a hard knock would break them off. The rubber plug still clears it
+  ear_roots = fillet(edges(ears.top, skin.sides, concave), 1.5 mm)
+  foot_edge = chamfer(edges(ears.bottom, ears.sides), 0.6 mm)
+  ear_screws = hole(ears.top, at: [[mid_x - ear_mid, 0], [mid_x + ear_mid, 0]], d: 4.5 mm)
+  sketch strap_plan on ears.top { slots = repeat(slot(from: [0, -4.5 mm], to: [0, 4.5 mm], width: 3.2 mm), at: [[mid_x - ear_mid, 12.5 mm], [mid_x - ear_mid, -12.5 mm], [mid_x + ear_mid, 12.5 mm], [mid_x + ear_mid, -12.5 mm]]) }
+  strap_slots = cut(strap_plan)
+
+  // Wall that keeps the sensor's air, and any splashes, away from the electronics. It also stops the battery
+  let div_x = left_x + 17 mm
+  sketch divider_plan on yz(div_x - 2 mm) {
+    whole = rect(width - 3 mm, room + 1 mm, center: [0, floor_t + room / 2 - 0.5 mm])
+    corner_a = rect(3 mm, 2.4 mm, center: [in_y - 0.3 mm, rim - 1.2 mm])
+    corner_b = rect(3 mm, 2.4 mm, center: [0.3 mm - in_y, rim - 1.2 mm])
+    wires = rect(5 mm, 4 mm, center: [8 mm, rim - 2 mm])
+    outline = whole - corner_a - corner_b - wires
+  }
+  divider = extrude(divider_plan, 2 mm)
+  // Pillar that holds the temperature sensor's board in the middle of the moving air
+  sketch pillar_plan on xy(floor_t) { pillar = rect(8 mm, 8 mm, center: [screw_left, 0], corner: 1 mm) }
+  pillar = extrude(pillar_plan, 8 mm)
+  // Vents. The side ones start at the floor, so that water runs out again
+  sketch end_vents_plan on skin.left { slots = repeat(rect(2 mm, 11 mm, corner: 0.9 mm), at: [[-10 mm, 15 mm], [-5 mm, 15 mm], [0, 15 mm], [5 mm, 15 mm], [10 mm, 15 mm]]) }
+  end_vents = cut(end_vents_plan, depth: wall + 0.4 mm)
+  // why: low and short, because long slots here tore open in a simulated knock
+  sketch side_vents_plan on xz { slots = repeat(rect(2.4 mm, 7 mm, corner: 1.1 mm), at: [[screw_left - 3 mm, 7 mm], [screw_left + 3 mm, 7 mm]]) }
+  side_vents = cut(side_vents_plan)
+
+  // Low walls that keep the battery from sliding when the goods are knocked. Its wires leave through the gap
+  sketch fence_plan on xy(floor_t) {
+    a = rect(2.8 mm, 15.6 mm, center: [-3.4 mm, 11.8 mm])
+    b = rect(2.8 mm, 15.6 mm, center: [-3.4 mm, -11.8 mm])
+    sides = repeat(rect(8 mm, 4 mm), at: [[-36 mm, in_y - 1.4 mm], [-13 mm, in_y - 1.4 mm], [-36 mm, 1.4 mm - in_y], [-13 mm, 1.4 mm - in_y]])
+  }
+  fences = extrude(fence_plan, 9 mm)
+
+  // The circuit board stands on these: three take M2 x 5 mm screws, and the pads carry the rest.
+  // why: the shock sensor sits between the two front posts, so that it feels what the floor feels.
+  // Holes and pads also fit Adafruit's ADXL375 board, for a unit that is wired by hand
+  let board_z = floor_t + 2.5 mm
+  let board_posts = [[2 mm, 15 mm], [2 mm, -15 mm], [2 mm, -2.3 mm]]
+  sketch post_plan on xy(floor_t) {
+    posts = repeat(circle(d: 5.4 mm), at: board_posts)
+    pad = rect(4 mm, 6 mm, center: [22.3 mm, -9.3 mm])
+    rest = rect(2 mm, 4 mm, center: [32.4 mm, -2.2 mm])
+  }
+  posts = extrude(post_plan, 2.5 mm)
+  sketch post_holes_plan on xy(board_z) { holes = repeat(circle(d: 1.6 mm), at: board_posts) }
+  post_holes = cut(post_holes_plan, depth: 4.2 mm)
+
+  // Screws into the lid. The case is this tall so that they pass above the LoRa board
+  front_screws = hole(skin.front, at: [[screw_left, screw_z], [26.5 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
+  back_screws = hole(skin.back, at: [[-screw_left, screw_z], [-26.5 mm, screw_z]], d: 2.8 mm, depth: wall + 0.5 mm)
+
+  // Opening for a USB-C plug, closed by the rubber plug
+  param usb_z = 13.2 mm in 10..18 mm "USB opening, height above the goods"
+  let usb_y = 9.3 mm
+  sketch usb_plan on skin.right { opening = rect(12.6 mm, 9 mm, center: [usb_y, usb_z], corner: 2 mm) }
+  usb_opening = cut(usb_plan, depth: end_wall + 0.5 mm)
+  // Blind seat for the peg that keeps the USB plug from getting lost
+  leash_seat = hole(skin.right, at: [usb_y - 12.5 mm, usb_z], d: 3.2 mm, depth: 1.3 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame screw_places = axis(front_screws, at: skin.front)
+  frame screw_places_back = axis(back_screws, at: skin.back)
+  frame battery_at = place(origin: [-25.2 mm, 0, floor_t + 0.4 mm], z: [0, 0, 1])
+  frame sensor_at = place(origin: [screw_left, 0, floor_t + 8.4 mm], z: [0, 0, 1])
+  frame board_at = place(origin: [0, 0, board_z], z: [0, 0, 1])
+  frame print_bed = place(ears.bottom, at: [0, 0])
+}

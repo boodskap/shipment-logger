@@ -1,0 +1,15 @@
+partdown 3
+part "Temperature sensor" {
+  bought
+  designation "GY-SHT31-D board, Sensirion SHT31"
+  mass 1 g
+  color "#6a3f8f"
+  // rough: 13 x 10 mm from one seller's page. The pillar suits other small boards too
+  param x = 10 mm in 8..12 mm "Width"
+  param y = 13 mm in 8..30 mm "Length"
+  sketch plan on xy { outline = rect(x, y) }
+  board = extrude(plan, 1.6 mm)
+  sketch chip_plan on board.top { chip = rect(2.5 mm, 2.5 mm) }
+  chip = extrude(chip_plan, 0.9 mm)
+  frame foot = place(board.bottom, at: [0, 0])
+}

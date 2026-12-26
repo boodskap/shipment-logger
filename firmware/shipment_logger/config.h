@@ -1,0 +1,63 @@
+// Settings built into this sensor. The parts marked SAME must match the receiver's config.h.
+// The same program goes on every sensor: what differs from sensor to sensor (the link, the LoRaWAN
+// keys and so on) is set over USB or by radio, and kept on the sensor.
+#pragma once
+#include <stdint.h>
+
+#include "sensor_link.h"
+
+// SAME: change these 16 numbers to your own before you use the units. The ones here are public,
+// so anybody could pose as your sensor or your receiver with them.
+constexpr uint8_t LINK_KEY[16] = {0x31, 0x9C, 0x47, 0xE0, 0x5B, 0x12, 0xAA, 0x6D,
+                                  0x84, 0x3F, 0xC1, 0x70, 0x2E, 0xD9, 0x56, 0x0B};
+// SAME: radio settings for the home receiver, inside India's licence-exempt 865-868 MHz band.
+constexpr uint32_t LORA_HZ = 865402500;
+constexpr uint32_t LORA_BANDWIDTH_HZ = 125000;
+constexpr uint8_t LORA_SPREADING = 9;
+constexpr uint8_t LORA_CODING = 7;
+constexpr uint8_t LORA_SYNC = 0x12;
+constexpr uint16_t LORA_PREAMBLE = 12;
+
+// How often the program looks whether the shock sensor felt something. The sensor feels all the time
+// and keeps the first 40 ms of a shock, so this only has to be quick enough for what comes after it.
+#define SLEEP_STEP_MS 50
+
+constexpr uint32_t ANSWER_WAIT_MS = 1200;  // how long to listen for the receiver's answer
+
+constexpr int8_t POWER_START_DBM = 14;
+constexpr int8_t POWER_MIN_DBM = 2;
+constexpr int8_t POWER_MAX_DBM = 20;
+
+// LoRaWAN region: IN865, EU868, US915, AU915, AS923, AS923_2, AS923_3, AS923_4, KR920 or CN470.
+// US915 and AU915 usually need sub-band 2, CN470 sub-band 1, the others 0.
+#define LORAWAN_REGION IN865
+constexpr uint8_t LORAWAN_SUB_BAND = 0;
+constexpr uint8_t LORAWAN_PORT = 1;
+// The Things Network allows 30 s of sending a day, which is 1250 ms an hour.
+constexpr uint32_t LORAWAN_AIRTIME_MS_PER_HOUR = 1250;
+
+// What this product is, and its settings with their first values. They can be changed on the
+// receiver's web page, from the LoRaWAN gateway and over USB. Codes are in sensor_link.h.
+constexpr sensorlink::ProductCode PRODUCT = sensorlink::kShipmentProduct;
+constexpr const char* PRODUCT_NAME = "Shipment";
+static const sensorlink::Item PRODUCT_SETTINGS[] = {
+    {sensorlink::kPeriodS, 1800},    // a reading is stored this often, and sent when somebody hears it
+    {sensorlink::kHighC, 40},        // alarm above, in degrees
+    {sensorlink::kLowC, 0},          // alarm below
+    {sensorlink::kHighShockG, 50},   // alarm above, in g. The sensor feels from about 6 g to 200 g
+};
+
+// Stored readings go out one after the other when the receiver answers. 40 s between two of them is
+// about 1% of the time on the air, so that other sensors get their turn.
+constexpr uint32_t BACKLOG_GAP_MS = 40000;
+// Over LoRaWAN the airtime above decides, but never closer together than this.
+constexpr uint32_t BACKLOG_GAP_LORAWAN_MS = 60000;
+// LoRaWAN doesn't say whether a reading arrived. The sensor asks the network this often whether it is
+// heard: The Things Network allows ten answers a day. Readings count as sent once it has answered.
+constexpr uint32_t ASK_NETWORK_MS = 150 * 60000UL;
+
+// Battery limits for a 3.7 V lithium cell
+constexpr uint16_t BATTERY_SAVE_MV = 3550;    // below this, store a reading at most once an hour
+constexpr uint16_t BATTERY_STOP_MV = 3300;    // below this, feel no shocks and send nothing, only store temperatures
+constexpr uint16_t BATTERY_SAVE_PERIOD_S = 3600;
+constexpr uint16_t BATTERY_RESUME_MV = 3400;  // feel shocks again above this
