@@ -12,8 +12,9 @@ A small box that travels with your goods. It takes the temperature, feels every 
 > **It is not cleared for air freight.** Its radio sends by itself whenever the battery is plugged in. Do not send it by air without the airline's written approval. [More about this](#air-freight)
 >
 > **It is not a certified recorder.** Do not use it as the only proof for medicine, vaccines or food, or for an insurance claim. Do not put it with explosive or flammable goods.
->
-> It is a proof of concept that a company can take further. The program compiles, and it is tested on a computer against simulated sensors. Nothing has been printed, wired, dropped or sent on a journey yet. Have someone qualified check the design and the wiring before you use it.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
 
 **For:** transport and logistics, manufacturing, electronics, glass and ceramics, furniture, art and exhibitions, spare parts, warehouses.
 
