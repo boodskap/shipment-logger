@@ -1,0 +1,243 @@
+{
+ "title": "Build it",
+ "about": "Print, solder and close the logger",
+ "show": "build",
+ "format": "4.159",
+ "buy": [
+  {
+   "name": "{material} filament for the case",
+   "parts": [
+    "tub.part",
+    "lid.part"
+   ],
+   "note": "About {parts.mass as mass}, well dried",
+   "inputs": [
+    "material = PETG or ASA"
+   ]
+  },
+  {
+   "name": "{material} filament for the USB plug",
+   "parts": [
+    "usb_plug.part"
+   ],
+   "note": "About {parts.mass as mass}"
+  },
+  {
+   "name": "Soft foam, 2 to 3 mm",
+   "note": "For the top of the battery"
+  },
+  {
+   "name": "Neutral cure silicone",
+   "note": "Closes the wire notch"
+  },
+  {
+   "name": "Double-sided tape, thin"
+  },
+  {
+   "name": "JST PH plug with wires, 2 pins",
+   "note": "For the battery"
+  },
+  {
+   "name": "JST XH plug with wires, 4 pins",
+   "note": "For the temperature sensor"
+  }
+ ],
+ "tools": [
+  "Soldering iron",
+  "Multimeter",
+  "Small cross-head screwdriver",
+  "Flush cutters",
+  "USB-C cable and charger"
+ ],
+ "inputs": [
+  "tub.usb_z = 13.2 mm"
+ ],
+ "before": [
+  {
+   "title": "Have the circuit board reviewed",
+   "note": "Nobody has made this board yet.\nLet someone qualified check it before you order.\nThe README also shows how to wire it by hand."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "tub.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the tub",
+     "note": "On its flat bottom, no supports.\n6 walls and 100% infill: it holds the battery in a fall.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "lid.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the lid",
+     "note": "Top side down, no supports.\n6 walls and 50% infill.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "usb_plug.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the rubber plug",
+     "note": "Flat side down, slowly.",
+     "do": "printer_3d"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Solder the sockets on the board",
+   "note": "The maker has already fitted the small parts and the shock sensor.",
+   "moves": [
+    {
+     "add": "shock_sensor",
+     "on": "circuit_board",
+     "from": "+z"
+    },
+    {
+     "add": "battery_socket",
+     "on": "circuit_board",
+     "from": "+z"
+    },
+    {
+     "add": "sensor_socket",
+     "on": "circuit_board",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Solder the XIAO on",
+   "note": "Its USB socket and shield come fitted.\nFirst solder two short wires to the BAT pads below it.\nPut them through the inner holes, + to +.\nThen solder all pins, and cut them to 1.5 mm.",
+   "moves": [
+    {
+     "add": "xiao",
+     "on": "circuit_board",
+     "from": "+z"
+    },
+    {
+     "add": "xiao_metal",
+     "on": "xiao",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Plug on the radio board",
+   "note": "Face down, its button at the end marked BUTTON.\nThe wrong way round can destroy it.\nFit the antenna before any power.",
+   "moves": [
+    {
+     "add": "lora_metal",
+     "on": "circuit_board",
+     "from": "+z"
+    },
+    {
+     "add": "lora_board",
+     "on": "circuit_board",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Load and test the program",
+   "note": "By USB only, without the battery.\nCheck first that 3V3 and GND are not joined.\nChange LINK_KEY to your own.",
+   "show": [
+    "circuit_board"
+   ]
+  },
+  {
+   "title": "Fix the temperature sensor",
+   "note": "Tape it to the small pillar, chip upwards.\nLead its wires through the notch, and close the notch with silicone.",
+   "moves": [
+    {
+     "add": "temperature_sensor",
+     "on": "tub",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the board in",
+   "note": "Use only M2 × 5 mm. Longer ones can come through the floor.\nTry a USB cable before you go on.",
+   "moves": [
+    {
+     "add": "circuit_board",
+     "on": "tub",
+     "from": "+z"
+    },
+    {
+     "add": "board_screws",
+     "on": "circuit_board",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Lay the battery in",
+   "note": "Never press, bend or pierce it.\nWires over the wall, not pinched.\nStick soft foam on top, where the lid's feet come.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "tub",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Glue the plug's peg in",
+   "note": "A drop of glue in the small seat beside the opening.",
+   "moves": [
+    {
+     "add": "usb_plug",
+     "on": "tub",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Plug in and close the lid",
+   "note": "Check + and − with a meter against the board first.\nAntenna flat under the lid, between its feet.\nThe lid must close without force.",
+   "moves": [
+    {
+     "add": "lid",
+     "on": "tub",
+     "from": "+z"
+    },
+    {
+     "add": "side_screws",
+     "on": "tub",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "back_side_screws",
+     "on": "tub",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  }
+ ]
+}

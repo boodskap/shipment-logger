@@ -1,0 +1,306 @@
+{
+ "title": "Try it",
+ "about": "Drop a crate. The shock is estimated for a 10 ms hit",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "illustrated",
+ "place": "warehouse",
+ "let": {
+  "speed": "sqrt(2 * gravity * h)",
+  "hit": "10 ms",
+  "peak": "pi * speed / (2 * hit * gravity)"
+ },
+ "design": {
+  "at": [
+   0,
+   0,
+   "261 mm"
+  ]
+ },
+ "materials": {
+  "Pine": {
+   "like": "pine",
+   "bounce": 0.1
+  }
+ },
+ "props": {
+  "crate": {
+   "on": "design",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "mass": "6 kg",
+   "material": "Pine",
+   "shapes": [
+    {
+     "box": [
+      "400 mm",
+      "300 mm",
+      "240 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "tub.zmin - 121 mm"
+     ],
+     "color": "#d9b98a",
+     "finish": "wood"
+    },
+    {
+     "box": [
+      "404 mm",
+      "8 mm",
+      "34 mm"
+     ],
+     "at": [
+      0,
+      "-151 mm",
+      "tub.zmin - 24 mm"
+     ],
+     "color": "#c39c68",
+     "finish": "wood",
+     "ghost": true
+    },
+    {
+     "box": [
+      "404 mm",
+      "8 mm",
+      "34 mm"
+     ],
+     "at": [
+      0,
+      "-151 mm",
+      "tub.zmin - 218 mm"
+     ],
+     "color": "#c39c68",
+     "finish": "wood",
+     "ghost": true
+    },
+    {
+     "box": [
+      "404 mm",
+      "8 mm",
+      "34 mm"
+     ],
+     "at": [
+      0,
+      "151 mm",
+      "tub.zmin - 24 mm"
+     ],
+     "color": "#c39c68",
+     "finish": "wood",
+     "ghost": true
+    },
+    {
+     "box": [
+      "404 mm",
+      "8 mm",
+      "34 mm"
+     ],
+     "at": [
+      0,
+      "151 mm",
+      "tub.zmin - 218 mm"
+     ],
+     "color": "#c39c68",
+     "finish": "wood",
+     "ghost": true
+    },
+    {
+     "box": [
+      "34 mm",
+      "10 mm",
+      "238 mm"
+     ],
+     "at": [
+      "-184 mm",
+      "-152 mm",
+      "tub.zmin - 121 mm"
+     ],
+     "color": "#b98f5b",
+     "finish": "wood",
+     "ghost": true
+    },
+    {
+     "box": [
+      "34 mm",
+      "10 mm",
+      "238 mm"
+     ],
+     "at": [
+      "184 mm",
+      "-152 mm",
+      "tub.zmin - 121 mm"
+     ],
+     "color": "#b98f5b",
+     "finish": "wood",
+     "ghost": true
+    },
+    {
+     "box": [
+      "34 mm",
+      "10 mm",
+      "238 mm"
+     ],
+     "at": [
+      "-184 mm",
+      "152 mm",
+      "tub.zmin - 121 mm"
+     ],
+     "color": "#b98f5b",
+     "finish": "wood",
+     "ghost": true
+    },
+    {
+     "box": [
+      "34 mm",
+      "10 mm",
+      "238 mm"
+     ],
+     "at": [
+      "184 mm",
+      "152 mm",
+      "tub.zmin - 121 mm"
+     ],
+     "color": "#b98f5b",
+     "finish": "wood",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "grips": {
+  "crate": [
+   {
+    "kind": "palm",
+    "at": [
+     "-200 mm",
+     0,
+     "-110 mm"
+    ],
+    "from": [
+     -1,
+     0,
+     0
+    ]
+   },
+   {
+    "kind": "palm",
+    "at": [
+     "200 mm",
+     0,
+     "-110 mm"
+    ],
+    "from": [
+     1,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "camera": {
+  "from": [
+   "28 deg",
+   "12 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "330 mm"
+  ],
+  "span": "1.3 m"
+ },
+ "scenes": [
+  {
+   "title": "Drop the crate",
+   "duration": "2 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "design": {
+    "at": [
+     0,
+     0,
+     "261 mm + h"
+    ]
+   },
+   "sliders": [
+    {
+     "name": "Height",
+     "id": "h",
+     "range": [
+      "2 cm",
+      "80 cm"
+     ],
+     "value": "50 cm",
+     "step": "2 cm",
+     "shownAs": "length (cm)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Shock (alarm above 50 g)",
+     "text": "about {peak} g"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "button": "Drop the crate",
+     "restarts": true
+    }
+   ],
+   "camera": {
+    "from": [
+     "28 deg",
+     "8 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "430 mm"
+    ],
+    "span": "1.7 m"
+   }
+  },
+  {
+   "title": "Look inside",
+   "duration": "3 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "camera": {
+    "from": [
+     "28 deg",
+     "35 deg"
+    ],
+    "at": [
+     0,
+     0,
+     "270 mm"
+    ],
+    "span": "260 mm"
+   },
+   "steps": [
+    {
+     "t": "0.3 s",
+     "for": "0.8 s",
+     "change": "lid",
+     "opacity": 0.08,
+     "button": "See through the lid"
+    },
+    {
+     "t": "2 s",
+     "for": "0.6 s",
+     "change": "lid",
+     "opacity": 1,
+     "button": "Close the lid"
+    }
+   ]
+  }
+ ]
+}
