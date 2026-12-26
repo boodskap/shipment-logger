@@ -122,6 +122,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/shipment_logger_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **Order it** with [`shipment_logger_gerbers.zip`](hardware/pcb/fabrication/shipment_logger_gerbers.zip): 2 layers, 1.6 mm thick, lead-free finish, 35.3 × 36.8 mm. **Let the maker fit the small parts:** the shock sensor has its contacts underneath and cannot be soldered with an iron. The [parts list](hardware/pcb/fabrication/shipment_logger_parts_list.csv) and the [placement file](hardware/pcb/fabrication/shipment_logger_placement.csv) are for that. Fill in the shop's part numbers yourself, because we have not checked any, and look at the maker's preview for each part's direction. The [schematic](hardware/pcb/fabrication/shipment_logger_schematic.pdf) shows the circuit, and the folder [`hardware/pcb`](hardware/pcb) opens in KiCad 9.
 
 | Plug | For |
