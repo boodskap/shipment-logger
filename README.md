@@ -4,6 +4,10 @@ A small box that travels with your goods. It takes the temperature, feels every 
 
 ![The logger on the lid of a crate](docs/images/logger.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > **It is not cleared for air freight.** Its radio sends by itself whenever the battery is plugged in. Do not send it by air without the airline's written approval. [More about this](#air-freight)
 >
@@ -111,9 +115,7 @@ Solder everything before the battery goes into the case.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#shipment-logger).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The shock sensor chip sits on it between two screws. It also adds protection against a battery plugged in the wrong way round, pull-up resistors and capacitors.
 
